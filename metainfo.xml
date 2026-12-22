@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>net.freesynergy.maker</id>
+  <name>fs-module-maker</name>
+  <summary>Recipes: what a maker makes a model from</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <description>
+    <p>A recipe (the maker, the kind of being, a seed and typed axis values) from which a maker makes one model.</p>
+    <p>Offers: the kinds of its sheet, served by the object host.</p>
+    <p>Needs: the object host (fs-module-host) and the settings module.</p>
+  </description>
+  <releases>
+    <release version="0.1.0"/>
+  </releases>
+</component>
