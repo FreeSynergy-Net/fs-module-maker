@@ -1,0 +1,10 @@
+# Words of the maker module (Unicode MessageFormat 2). One entry per label of the Recipe and Axis kind sheets (commands.toml). German file: card (Haiku translation).
+axis.axis = Parameter
+axis.recipe = Recipe
+axis.value = Value
+recipe.ask.delete = Delete this recipe? It goes to the trash.
+recipe.being = Kind of being
+recipe.maker = Maker
+recipe.name = Name
+recipe.recipe = Recipe
+recipe.seed = Seed

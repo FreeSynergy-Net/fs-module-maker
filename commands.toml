@@ -1,0 +1,47 @@
+# Source of the Maker module's catalog (`fs-blueprint commands`): the kinds Recipe and Axis as DATA on the object layer (CUT-3d-games-and-makers, M1/M3).
+# A Recipe is what a maker makes a model from: the key of the maker (a `MakeModel` of fs-lib-maker, picked from its registry), the kind of being or
+# thing, a seed, and typed axis rows (whole numbers: thousandths or millimetres; range, unit and default come from the maker, never from this sheet).
+# Stored as rows, never as JSON. The `make` workflow (steps = module commands) turns ONE Recipe into ONE Model at true size; it is workflow data, not a
+# kind here. Every made Model passes the same model gate as an imported one (the runner's gate), whatever the maker.
+# `extends` names KINDS (`Object`, upper camel), not keys. The base `Object` brings `id`, `published`, `updated`.
+# NOT in this module: the generators (fs-lib-maker and wrapper crates), the Model (fs-module-model), the Figure (fs-module-3d-figure, extends Recipe).
+module = "maker"
+contract = "maker"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["recipes"]
+commands = []
+requires = [{ "module" = "person", "required" = true, "at_least" = "0.6.3" }]
+
+[[kinds]]
+kind = "recipes"
+object = "Recipe"
+names = "name"
+label = "recipe.recipe"
+extends = ["Object"]
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
+# delete of a recipe is the person's act and needs the revision the person saw (tighten-only)
+words = [
+  { word = "delete", human_only = true, expect = "required", ask = "recipe.ask.delete" },
+]
+field = [
+  { name = "name", basic = "text", required = true, label = "recipe.name" },
+  { name = "maker", basic = "key", required = true, label = "recipe.maker" },
+  { name = "being", basic = "key", required = true, label = "recipe.being" },
+  { name = "seed", basic = "integer", label = "recipe.seed" },
+]
+
+# One typed axis value of a recipe: a row, so a slider change is one small change of one row.
+[[kinds]]
+kind = "axes"
+object = "Axis"
+names = "axis"
+label = "axis.axis"
+extends = ["Object"]
+sets = [{ "set" = "records", "version" = 1 }]
+field = [
+  { name = "axis", basic = "key", required = true, label = "axis.axis" },
+  { name = "recipe", basic = "reference", target = "Recipe", required = true, label = "axis.recipe" },
+  { name = "value", basic = "integer", required = true, label = "axis.value" },
+]
