@@ -1,0 +1,10 @@
+# Wörter des Maker-Moduls (Unicode MessageFormat 2). Ein Eintrag je Label der Kinds Recipe und Axis (commands.toml). Englische Datei: en.mf2.
+axis.axis = Parameter
+axis.recipe = Rezept
+axis.value = Wert
+recipe.ask.delete = Dieses Rezept löschen? Es kommt in den Papierkorb.
+recipe.being = Art des Wesens
+recipe.maker = Maker
+recipe.name = Name
+recipe.recipe = Rezept
+recipe.seed = Startwert

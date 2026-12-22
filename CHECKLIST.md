@@ -13,7 +13,7 @@ PRIORITY (user, 23.12.): CHARACTERS and maker tools first; games later; book and
 
 ## Repos this plan needs from the strategy (born final, to be created when A1+A2 and c7 agree the names)
 `fs-lib-maker` (base trait `MakeModel` + `FigureGenerator`, registry, conformance kit, null maker; C15), `fs-lib-maker-symbios` (pin + parameter table: humans, four-legged, winged animals; MIT; the GLB writer is missing upstream), `fs-lib-maker-human` (MakeHuman CC0 humans through `human_editor`; verify its licence mismatch and the CMU mocap file that must NOT be shipped; MakeHuman assets CC0, its code AGPL and never used), later `fs-lib-maker-verdant` (plants), `fs-module-3d-figure` (the stored Figure, the user's name), program `fs-figures` (zero code: figure list + editor, scene beside sliders).
-- [ ] German texts (`texts/de.mf2`, Haiku translation)
+- [x] (22.12.2026, `texts/de.mf2`, local branch c15/maker-de) German texts (`texts/de.mf2`, Haiku translation)
 - [ ] The sheet check by the host (`fs-blueprint commands`), and that a kind of ANOTHER module may extend `Recipe` (Figure in fs-module-3d-figure): card to the host owner if not
 
 Prepared with the help of an AI assistant (Claude).
