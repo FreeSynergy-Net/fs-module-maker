@@ -1,0 +1,33 @@
+[package]
+name = "fs-module-maker"
+description = "How a model is made from parameters: the base trait MakeModel, FigureGenerator (a maker of beings), the composed Rigger, the registry, the null maker, the conformance kit, and the symbios-avatar generator behind the trait (feature symbios)"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+authors = ["FreeSynergy <support@freesynergy.net>"]
+repository = "https://github.com/FreeSynergy-Net/fs-module-maker"
+rust-version = "1.99"
+publish = ["freesynergy"]
+
+[features]
+# The rules every maker keeps, as objects a test runs against ANY maker (`fs_module_maker::kit`). Test equipment, never in `default`.
+conformance = []
+# The symbios-avatar generator behind the maker trait (humans, four-legged animals, winged beings). Off by default: the foreign crate stays behind this one feature.
+symbios = ["dep:symbios-avatar"]
+
+[dependencies]
+# Keyed and Registry: the one registry type of the object model.
+fs-kernel-registry = { version = "0.8.2", registry = "freesynergy" }
+# The foreign crate stays behind the module `symbios`: no type of theirs is in a public signature (CLAUDE.md 10: wrapper, never a fork).
+symbios-avatar = { version = "=0.26.2", optional = true }
+
+[dev-dependencies]
+fs-module-maker = { path = ".", features = ["conformance", "symbios"] }
+
+[[test]]
+name = "conformance"
+required-features = ["conformance"]
+
+[[test]]
+name = "symbios"
+required-features = ["conformance", "symbios"]
