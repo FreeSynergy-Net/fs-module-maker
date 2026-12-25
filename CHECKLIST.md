@@ -26,10 +26,7 @@ Further generators are features and modules of THIS crate (no `fs-lib-*` any mor
 - [ ] Symbios: build behind a feature: `Avatar::build` (bevy-free core) hands the runner a neutral mesh and skeleton; output caps (vertices, bones, build time) in the runner; never `bevy_symbios_avatar` (its bevy pin would chain the engine)
 - [ ] Symbios: the generator declares which standard moves it plays (`move.walk` by the one `scene.model.play`; procedural gait or clip is the adapter's business)
 - [x] (25.12.2026) The repo is a hybrid module (a sheet plus natives): the sheet is in `sheet/`, the natives crate at the root. Evidence: `fs-blueprint commands --hybrid .` answers `{"hybrid":true,"sheet":"sheet","version":"0.1.0"}` and `--sheet .` is rc 1; the gates step `commands` is rc 0 (log gates-like-ci-maker-fold-6); the CI step `release-inputs` at the pushed sha is read at its run (it was red at 6d41bffe for the old layout).
+- [ ] Lower `rust-version` from 1.99 to the family floor 1.95 once a CI run of the MSRV check proves it (the reason for 1.99 is in the manifest comment; no 1.95 toolchain is installed on the build machine)
 - [ ] Rename the kit feature `conformance` to `kit` like fs-module-git (one word for the same thing in every module), at the first breaking change
-- [ ] Record why `rust-version` is 1.99 while the family floor is 1.95 (a reason in the manifest comment, or lower it)
-- [ ] Symbios share code: refuse by `code.len() > 4 * MAX_CODE_CHARS` (bytes) BEFORE `chars().count()`, so a huge text is never walked
-- [ ] Symbios `CodeError::Malformed`: cut the foreign decoder's error text to ONE line of at most 200 characters
-- [ ] Split `src/symbios/axes.rs` (226 lines, over the 200-line warn level of the rules script)
 
 Prepared with the help of an AI assistant (Claude).

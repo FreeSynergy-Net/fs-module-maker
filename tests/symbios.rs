@@ -62,3 +62,22 @@ fn a_share_code_comes_back_as_the_recipe_it_describes_and_a_stranger_is_refused(
         Err(CodeError::Malformed(_))
     ));
 }
+
+#[test]
+fn a_text_far_over_the_cap_is_refused_by_its_byte_length_and_a_malformed_reason_is_one_short_line()
+{
+    use fs_module_maker::symbios::{CodeError, MAX_CODE_CHARS};
+    // four bytes per character: over the byte bound before any character is counted
+    assert_eq!(
+        SymbiosMaker.recipe_of_code(&"\u{1F600}".repeat(MAX_CODE_CHARS + 1)),
+        Err(CodeError::TooLong)
+    );
+    assert_eq!(
+        SymbiosMaker.recipe_of_code(&"A".repeat(MAX_CODE_CHARS * 4 + 1)),
+        Err(CodeError::TooLong)
+    );
+    let Err(CodeError::Malformed(why)) = SymbiosMaker.recipe_of_code("not a code!") else {
+        panic!("a stranger text is malformed")
+    };
+    assert!(!why.contains('\n') && why.chars().count() <= 200, "{why}");
+}

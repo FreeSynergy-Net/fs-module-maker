@@ -6,6 +6,7 @@ edition = "2024"
 license = "MIT OR Apache-2.0"
 authors = ["FreeSynergy <support@freesynergy.net>"]
 repository = "https://github.com/FreeSynergy-Net/fs-module-maker"
+# 1.99 = the pinned toolchain of the family (RUST_VERSION of the tool); no dependency needs more than 1.95 (the family floor). Lower it to 1.95 only with a CI run of the MSRV check: no 1.95 toolchain is installed here to prove it.
 rust-version = "1.99"
 publish = ["freesynergy"]
 

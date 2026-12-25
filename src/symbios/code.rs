@@ -12,6 +12,12 @@ use super::maker::SymbiosMaker;
 /// text is refused before it reaches the foreign decoder.
 pub const MAX_CODE_CHARS: usize = 2048;
 
+/// The longest foreign error text kept in [`CodeError::Malformed`], in characters (one line, for the log).
+const MAX_WHY_CHARS: usize = 200;
+
+/// One character is at most this many bytes in UTF-8: a text longer than `MAX_CODE_CHARS` times this is too long before any character is counted.
+const MAX_CHAR_BYTES: usize = 4;
+
 /// Why a share code was refused.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[non_exhaustive]
@@ -42,11 +48,11 @@ impl SymbiosMaker {
     /// # Errors
     /// [`CodeError`].
     pub fn recipe_of_code(&self, code: &str) -> Result<Recipe, CodeError> {
-        if code.chars().count() > MAX_CODE_CHARS {
+        if code.len() > MAX_CODE_CHARS * MAX_CHAR_BYTES || code.chars().count() > MAX_CODE_CHARS {
             return Err(CodeError::TooLong);
         }
         let record = AvatarRecord::from_share_code("code", code)
-            .map_err(|e| CodeError::Malformed(e.to_string()))?;
+            .map_err(|e| CodeError::Malformed(one_line(&e.to_string())))?;
         let being = match record.archetype {
             Archetype::Humanoid(_) => "humanoid",
             Archetype::Quadruped(_) => "quadruped",
@@ -55,4 +61,14 @@ impl SymbiosMaker {
         };
         Self::recipe(&Being::named(being), &record).map_err(|_| CodeError::UnknownKind)
     }
+}
+
+/// The foreign error text as ONE line of at most [`MAX_WHY_CHARS`] characters: the first line, cut, never the whole foreign text in a log.
+fn one_line(text: &str) -> String {
+    text.lines()
+        .next()
+        .unwrap_or_default()
+        .chars()
+        .take(MAX_WHY_CHARS)
+        .collect()
 }

@@ -10,6 +10,7 @@
 mod axes;
 mod code;
 mod maker;
+mod record;
 
 pub use code::{CodeError, MAX_CODE_CHARS};
 pub use maker::SymbiosMaker;

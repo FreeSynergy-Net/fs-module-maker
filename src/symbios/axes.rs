@@ -1,11 +1,11 @@
 //! Pattern: Strategy (table) - the axes of each kind of being: one row = one parameter of the maker.
 
+use super::record::{
+    axis_range, edit_humanoid, edit_quadruped, edit_winged, humanoid, quadruped, winged,
+};
 use crate::Unit;
 use symbios_avatar::AvatarRecord;
-use symbios_avatar::plan::{
-    Archetype, HumanoidParams, QuadrupedParams, WingedParams, humanoid_height_range,
-    quadruped_height_range, winged_size_range,
-};
+use symbios_avatar::plan::{humanoid_height_range, quadruped_height_range, winged_size_range};
 
 /// One parameter: its place in the foreign record.
 pub struct Axis {
@@ -35,49 +35,6 @@ pub fn value(whole: i64) -> f32 {
 
 fn span((low, high): (f32, f32)) -> (i64, i64) {
     (whole(low), whole(high))
-}
-
-fn axis_range() -> (i64, i64) {
-    (-1000, 1000)
-}
-
-fn humanoid(record: &AvatarRecord) -> HumanoidParams {
-    match &record.archetype {
-        Archetype::Humanoid(p) => *p,
-        _ => HumanoidParams::default(),
-    }
-}
-
-fn quadruped(record: &AvatarRecord) -> QuadrupedParams {
-    match &record.archetype {
-        Archetype::Quadruped(p) => *p,
-        _ => QuadrupedParams::default(),
-    }
-}
-
-fn winged(record: &AvatarRecord) -> WingedParams {
-    match &record.archetype {
-        Archetype::Winged(p) => *p,
-        _ => WingedParams::default(),
-    }
-}
-
-fn edit_humanoid(record: &mut AvatarRecord, change: impl FnOnce(&mut HumanoidParams)) {
-    if let Archetype::Humanoid(p) = &mut record.archetype {
-        change(p);
-    }
-}
-
-fn edit_quadruped(record: &mut AvatarRecord, change: impl FnOnce(&mut QuadrupedParams)) {
-    if let Archetype::Quadruped(p) = &mut record.archetype {
-        change(p);
-    }
-}
-
-fn edit_winged(record: &mut AvatarRecord, change: impl FnOnce(&mut WingedParams)) {
-    if let Archetype::Winged(p) = &mut record.archetype {
-        change(p);
-    }
 }
 
 pub static HUMANOID: [Axis; 8] = [
